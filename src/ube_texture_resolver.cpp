@@ -50,8 +50,21 @@ namespace slavetats_ng
 
 	bool is_cotr_actor(RE::Actor* a_target)
 	{
-		const auto* base = a_target ? a_target->GetActorBase() : nullptr;
-		return base && base->HasKeywordString("COTR");
+		auto* base = a_target ? a_target->GetActorBase() : nullptr;
+		if (!base)
+			return false;
+		if (base->HasKeywordString("COTR"))
+			return true;
+		// For a leveled actor GetActorBase() is the temporary NPC built at spawn: its keywords come from the
+		// leveled template, while its face comes from the NPC picked out of the leveled list. The COTR keyword
+		// is placed on the NPC whose FaceGen is rendered, so also ask the root face NPC.
+		const auto* face = base->GetRootFaceNPC();
+		if (face && face != base && face->HasKeywordString("COTR")) {
+			logger::info("COTR face: actor {:08X} base {:08X} -> face NPC {:08X} {}", a_target->GetFormID(),
+				base->GetFormID(), face->GetFormID(), face->GetName());
+			return true;
+		}
+		return false;
 	}
 
 	std::string resolve_texture_path(RE::Actor* a_target, std::string_view relative, std::string_view area)

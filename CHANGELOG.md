@@ -1,5 +1,13 @@
 # Changes
 
+## 0.9.2 (SlaveTats NG ++)
+
+* The COTR check also reads the keyword from the actor's root face NPC (``GetRootFaceNPC()``). For a leveled actor ``GetActorBase()`` is the temporary NPC built at spawn: its keywords come from the leveled template, its face from the NPC picked out of the leveled list. A leveled actor that renders a COTR face now gets the UBE face overlay. When this path decides, ``SlaveTatsNG.log`` writes ``COTR face: actor ... base ... -> face NPC ...``.
+
+## 0.9.1
+
+* No source changes (the mod package gained SlaveTatsGUI and a SlaveTats.esp stub).
+
 ## 0.9.0 (SlaveTats NG ++)
 
 * Tattoo textures may now live inside BSA archives. The texture existence check uses the game's resource system instead of ``JContainers.fileExistsAtPath`` (loose files only), so packed tattoos are no longer silently skipped. Tattoo JSON files must still be loose.

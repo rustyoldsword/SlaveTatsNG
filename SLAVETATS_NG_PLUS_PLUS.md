@@ -32,7 +32,10 @@ The plugin keeps one tattoo JSON and one texture path per tattoo. While
   every area probes `Data/Textures/Actors/Character/slavetats/UBE/<texture>`.
 - **3BA actors with the `COTR` keyword** on their base: only the Face area is
   routed to the UBE variant, because COTR heads use the UBE head UV while
-  body, hands and feet stay 3BA.
+  body, hands and feet stay 3BA. Since 0.9.2 the keyword is also read from the
+  root face NPC (`GetRootFaceNPC()`): a leveled actor's base is a temporary NPC
+  that takes its keywords from the leveled template but its face from the NPC
+  picked out of the leveled list.
 
 If the UBE file does not exist the original path is used, so a pack without
 UBE variants never produces blank overlays. The same resolver is used for the
